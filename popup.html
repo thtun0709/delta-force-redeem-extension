@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Force - Trạm Đổi Mã</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      background: #0b110f;
+      color: #e6f2ec;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      border: 1px solid rgba(0, 255, 136, 0.28);
+    }
+    .header {
+      padding: 14px;
+      background: linear-gradient(180deg, #0e1a16 0%, #0b110f 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      background: rgba(0, 255, 136, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .title span { color: #00ff88; }
+    .sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: #7d968a;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+    .content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat {
+      padding: 10px;
+      background: #101916;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stat-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: #00ff88;
+      font-family: Consolas, monospace;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: #8ea69b;
+      margin-top: 2px;
+    }
+    .desc {
+      font-size: 12px;
+      color: #9bb3a8;
+      line-height: 1.45;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      background: #00f07c;
+      border: none;
+      color: #04150d;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .footer {
+      padding: 8px 14px;
+      background: #070b0a;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+      color: #627a6f;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L21 20H3L12 3Z" fill="#00ff88"/>
+        <path d="M12 10L16 17.5H8L12 10Z" fill="#0b1411"/>
+        <rect x="8.5" y="18" width="7" height="2" fill="#00ff88"/>
+      </svg>
+    </div>
+    <div>
+      <div class="title">DELTA <span>FORCE</span></div>
+      <div class="sub">TRẠM ĐỔI MÃ • AUTO REDEEM</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-vault">0</div>
+        <div class="stat-lbl">Mã trong kho</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-ok">0</div>
+        <div class="stat-lbl">Đã đổi thành công</div>
+      </div>
+    </div>
+    <p class="desc" id="status-desc">Đang kiểm tra tab hiện tại...</p>
+    <button class="btn" id="main-btn">Mở Trạm Đổi Mã</button>
+  </div>
+
+  <div class="footer">
+    <span>COMMUNITY UTILITY</span>
+    <span>OPS / 1.0.0</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
