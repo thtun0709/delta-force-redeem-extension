@@ -1,4 +1,4 @@
-# Delta Force - Trạm Đổi Mã (Auto Redeem)
+# Đổi code Delta Force
 
 ## Hướng dẫn cài đặt lên Chrome
 

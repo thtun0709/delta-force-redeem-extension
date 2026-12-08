@@ -2,7 +2,7 @@
   if (window.__DF_REDEEM_STATION_INIT__) return;
   window.__DF_REDEEM_STATION_INIT__ = true;
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.1.1';
   const STORAGE_KEYS = {
     SETTINGS: 'df_redeem_settings',
     VAULT: 'df_redeem_vault',
@@ -20,8 +20,8 @@
 
   const I18N = {
     vi: {
-      launcherText: 'DELTA FORCE / MỞ TRẠM REDEEM',
-      topTitle: 'TRẠM ĐỔI MÃ',
+      launcherText: 'ĐỔI CODE DELTA FORCE',
+      topTitle: 'ĐỔI CODE DELTA FORCE',
       subtitle: 'AUTO REDEEM',
       tabRedeem: 'Đổi mã',
       tabVault: 'Kho code',
@@ -88,11 +88,11 @@
       resUnknown: 'Đã gửi',
       donateBtn: 'Ủng hộ',
       donateTitle: 'Ủng hộ tác giả',
-      donateSub: 'Cảm ơn bạn đã sử dụng Trạm Đổi Mã Delta Force! Quét mã QR bên dưới nếu bạn muốn mời mình một ly cà phê nhé.'
+      donateSub: 'Cảm ơn bạn đã sử dụng Đổi code Delta Force! Quét mã QR bên dưới nếu bạn muốn mời mình một ly cà phê nhé.'
     },
     en: {
-      launcherText: 'DELTA FORCE / OPEN REDEEM STATION',
-      topTitle: 'REDEEM STATION',
+      launcherText: 'DELTA FORCE CODE REDEEM',
+      topTitle: 'DELTA FORCE CODE REDEEM',
       subtitle: 'AUTO REDEEM',
       tabRedeem: 'Redeem',
       tabVault: 'Code Vault',

@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const onRedeemPage = tab && tab.url && tab.url.startsWith('https://redeem.df.garena.sg/');
 
     if (onRedeemPage) {
-      descEl.textContent = 'Bạn đang ở trang Đổi Giftcode Delta Force. Bấm nút dưới để bật Trạm Đổi Mã.';
-      mainBtn.textContent = 'Mở Trạm Đổi Mã';
+      descEl.textContent = 'Bạn đang ở trang Đổi Giftcode Delta Force. Bấm nút dưới để mở bảng Đổi code Delta Force.';
+      mainBtn.textContent = 'Mở Đổi code Delta Force';
       mainBtn.addEventListener('click', () => {
         chrome.tabs.sendMessage(tab.id, { type: 'OPEN_STATION' }, () => {
           window.close();

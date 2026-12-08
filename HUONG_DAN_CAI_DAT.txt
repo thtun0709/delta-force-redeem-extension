@@ -1,4 +1,4 @@
-HƯỚNG DẪN CÀI ĐẶT EXTENSION "DELTA FORCE - TRẠM ĐỔI MÃ" TRÊN CHROME
+HƯỚNG DẪN CÀI ĐẶT EXTENSION "ĐỔI CODE DELTA FORCE" TRÊN CHROME
 ====================================================================
 
 1. Gửi file "delta-force-redeem-extension.zip" sang máy cần cài.
@@ -14,7 +14,7 @@ HƯỚNG DẪN CÀI ĐẶT EXTENSION "DELTA FORCE - TRẠM ĐỔI MÃ" TRÊN CHR
 7. Chọn thư mục vừa giải nén (thư mục chứa file manifest.json) -> bấm Select Folder.
 8. Truy cập trang đổi quà Delta Force:
    https://redeem.df.garena.sg/vi/cdkgarena.html
-   -> Đăng nhập tài khoản Garena -> bấm nút "DELTA FORCE / MỞ TRẠM REDEEM" ở góc dưới bên phải để sử dụng!
+   -> Đăng nhập tài khoản Garena -> bấm nút "ĐỔI CODE DELTA FORCE" ở góc dưới bên phải để sử dụng!
 
 TÍNH NĂNG CHÍNH:
 - Tự động điền và gửi nhiều giftcode liên tiếp (hỗ trợ lọc trùng, chỉnh thời gian chờ).
