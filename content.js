@@ -2,7 +2,7 @@
   if (window.__DF_REDEEM_STATION_INIT__) return;
   window.__DF_REDEEM_STATION_INIT__ = true;
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const STORAGE_KEYS = {
     SETTINGS: 'df_redeem_settings',
     VAULT: 'df_redeem_vault',
@@ -85,7 +85,10 @@
       notConnectedAlert: 'Không tìm thấy ô nhập code (chưa đăng nhập Garena). Hãy đăng nhập trước rồi bấm làm mới.',
       resSuccess: 'Thành công',
       resFail: 'Thất bại',
-      resUnknown: 'Đã gửi'
+      resUnknown: 'Đã gửi',
+      donateBtn: 'Ủng hộ',
+      donateTitle: 'Ủng hộ tác giả',
+      donateSub: 'Cảm ơn bạn đã sử dụng Trạm Đổi Mã Delta Force! Quét mã QR bên dưới nếu bạn muốn mời mình một ly cà phê nhé.'
     },
     en: {
       launcherText: 'DELTA FORCE / OPEN REDEEM STATION',
@@ -153,7 +156,10 @@
       notConnectedAlert: 'Redeem input not found (not signed in). Please sign in and refresh.',
       resSuccess: 'Success',
       resFail: 'Failed',
-      resUnknown: 'Submitted'
+      resUnknown: 'Submitted',
+      donateBtn: 'Donate',
+      donateTitle: 'Support the Author',
+      donateSub: 'Thank you for using Delta Force Redeem Station! Scan the QR code below to buy me a coffee.'
     }
   };
 
@@ -163,6 +169,7 @@
     expanded: false,
     activeTab: 'redeem', // 'redeem' | 'vault' | 'history'
     settingsOpen: false,
+    donateOpen: false,
     logOpen: true,
     connected: false,
     settings: { ...DEFAULT_SETTINGS },
@@ -287,8 +294,8 @@
 
   function parseCodes(rawText) {
     const rawList = String(rawText || '')
-      .split(/[\s,;]+/)
-      .map((s) => s.trim())
+      .split(/[\s\u00A0,;，|]+/)
+      .map((s) => s.replace(/^["'`(\[{]+|["'`)\]}]+$/g, '').trim())
       .filter((s) => s.length >= 4);
 
     if (!state.settings.dedupeCodes) {
@@ -1470,6 +1477,92 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
       z-index: 20;
     }
+
+    /* Code preview chips */
+    .code-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 76px;
+      overflow-y: auto;
+    }
+    .code-chip {
+      padding: 2px 7px;
+      background: rgba(0, 255, 136, 0.09);
+      border: 1px solid rgba(0, 255, 136, 0.32);
+      color: #a8ffd6;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .code-chip.more {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #9bb3a8;
+    }
+
+    /* Donate Modal */
+    .donate-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 10, 8, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+    .donate-modal {
+      width: 100%;
+      max-width: 340px;
+      background: #0e1714;
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 255, 136, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .donate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: #0a110e;
+      border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+      font-size: 13px;
+      font-weight: 800;
+      color: #00ff88;
+    }
+    .donate-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .donate-sub {
+      font-size: 12px;
+      color: #b7ccc2;
+      line-height: 1.45;
+    }
+    .donate-img-wrap {
+      width: 100%;
+      padding: 8px;
+      background: #090f0d;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donate-img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      border-radius: 3px;
+    }
   `;
 
   function deltaSvg(size = 14) {
@@ -1478,6 +1571,18 @@
       <path d="M12 10L16 17.5H8L12 10Z" fill="#0b1411"/>
       <rect x="8.5" y="18" width="7" height="2" fill="#00ff88"/>
     </svg>`;
+  }
+
+  function renderCodePreviewHtml(codes) {
+    if (!codes || codes.length === 0) return '';
+    const maxShow = 12;
+    const shown = codes
+      .slice(0, maxShow)
+      .map((c) => `<span class="code-chip">${escapeHtml(c)}</span>`)
+      .join('');
+    const extra =
+      codes.length > maxShow ? `<span class="code-chip more">+${codes.length - maxShow}</span>` : '';
+    return shown + extra;
   }
 
   function renderRedeemTab() {
@@ -1512,9 +1617,10 @@
         <div class="card">
           <textarea class="code-textarea" id="df-code-input" placeholder="${escapeHtml(t('inputPlaceholder'))}">${escapeHtml(state.inputText)}</textarea>
           <div class="input-meta">
-            <span>${codes.length} ${state.settings.lang === 'vi' ? 'mã hợp lệ' : 'valid codes'}${duplicates ? ` · ${duplicates} ${state.settings.lang === 'vi' ? 'trùng đã lọc' : 'duplicates removed'}` : ''}</span>
+            <span id="df-code-count">${codes.length} ${state.settings.lang === 'vi' ? 'mã hợp lệ' : 'valid codes'}${duplicates ? ` · ${duplicates} ${state.settings.lang === 'vi' ? 'trùng đã lọc' : 'duplicates removed'}` : ''}</span>
             <span>${(state.settings.delayMs / 1000).toFixed(1)}s / code</span>
           </div>
+          <div class="code-preview" id="df-code-preview">${renderCodePreviewHtml(codes)}</div>
           <div class="btn-row">
             <button class="sub-btn" id="df-btn-paste">${escapeHtml(t('btnPaste'))}</button>
             <button class="sub-btn" id="df-btn-load-vault">${escapeHtml(t('btnFromVault'))} (${state.vault.filter((v) => v.status !== 'used').length})</button>
@@ -1762,6 +1868,7 @@
           </div>
           <div class="brand-right">
             <button class="pill-btn" id="df-btn-lang">🌐 ${state.settings.lang.toUpperCase()}</button>
+            <button class="pill-btn ${state.donateOpen ? 'active' : ''}" id="df-btn-donate">☕ ${escapeHtml(t('donateBtn'))}</button>
             <button class="icon-btn ${state.settingsOpen ? 'active' : ''}" id="df-btn-settings" title="Settings">⚙</button>
           </div>
         </div>
@@ -1816,6 +1923,27 @@
         ${state.toastMsg ? `<div class="toast">${escapeHtml(state.toastMsg)}</div>` : ''}
 
         ${
+          state.donateOpen
+            ? `
+          <div class="donate-backdrop" id="df-donate-backdrop">
+            <div class="donate-modal" id="df-donate-modal">
+              <div class="donate-head">
+                <span>☕ ${escapeHtml(t('donateTitle'))}</span>
+                <button class="icon-btn" id="df-donate-close" title="Close">✕</button>
+              </div>
+              <div class="donate-body">
+                <div class="donate-sub">${escapeHtml(t('donateSub'))}</div>
+                <div class="donate-img-wrap">
+                  <img class="donate-img" src="${chrome?.runtime?.getURL ? chrome.runtime.getURL('icons/donate.jpg') : ''}" alt="Donate QR" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        ${
           state.activeTab === 'redeem'
             ? `
           <div class="bottom-bar">
@@ -1855,6 +1983,23 @@
       state.settings.lang = state.settings.lang === 'vi' ? 'en' : 'vi';
       saveStorage(STORAGE_KEYS.SETTINGS, state.settings);
       render();
+    });
+
+    shadow.getElementById('df-btn-donate')?.addEventListener('click', () => {
+      state.donateOpen = !state.donateOpen;
+      render();
+    });
+
+    shadow.getElementById('df-donate-close')?.addEventListener('click', () => {
+      state.donateOpen = false;
+      render();
+    });
+
+    shadow.getElementById('df-donate-backdrop')?.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'df-donate-backdrop') {
+        state.donateOpen = false;
+        render();
+      }
     });
 
     shadow.getElementById('df-btn-settings')?.addEventListener('click', () => {
@@ -1901,9 +2046,13 @@
       codeInput.addEventListener('input', (e) => {
         state.inputText = e.target.value;
         const { codes, duplicates } = parseCodes(state.inputText);
-        const meta = shadow.querySelector('.input-meta span');
+        const meta = shadow.getElementById('df-code-count');
         if (meta) {
           meta.textContent = `${codes.length} ${state.settings.lang === 'vi' ? 'mã hợp lệ' : 'valid codes'}${duplicates ? ` · ${duplicates} ${state.settings.lang === 'vi' ? 'trùng đã lọc' : 'duplicates removed'}` : ''}`;
+        }
+        const preview = shadow.getElementById('df-code-preview');
+        if (preview) {
+          preview.innerHTML = renderCodePreviewHtml(codes);
         }
       });
     }

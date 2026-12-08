@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Delta Force - Trạm Đổi Mã (Auto Redeem)",
   "short_name": "DF Redeem",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tiện ích hỗ trợ nhập danh sách giftcode tự động, quản lý kho code và lưu lịch sử đổi quà trên trang Delta Force Garena.",
   "permissions": [
     "storage",
@@ -44,6 +44,16 @@
         "content.js"
       ],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/donate.jpg"
+      ],
+      "matches": [
+        "https://redeem.df.garena.sg/*"
+      ]
     }
   ]
 }
