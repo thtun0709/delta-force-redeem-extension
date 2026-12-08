@@ -37,15 +37,15 @@
       heroRunningBadge: 'ĐANG XỬ LÝ',
       heroDoneBadge: 'ĐÃ XỬ LÝ',
       heroReadyTitle: 'Sẵn sàng tiếp nhận giftcode.',
-      heroReadySub: 'Dán danh sách mã bên dưới (mỗi dòng 1 mã) rồi bấm bắt đầu.',
+      heroReadySub: 'Dán danh sách mã (xuống dòng, cách nhau bằng dấu phẩy hoặc khoảng trắng) rồi bấm bắt đầu.',
       heroRunningTitle: 'Đang thực hiện đổi mã...',
       heroRunningSub: 'Hệ thống đang tự động điền và gửi từng mã qua trang Garena.',
       heroDoneTitle: 'Lượt đổi đã hoàn tất.',
       heroDoneSub: 'Xem lại kết quả, sao chép mã thành công hoặc xuất báo cáo.',
       heroStoppedTitle: 'Nhiệm vụ đã tạm dừng.',
       heroStoppedSub: 'Bạn có thể xem kết quả đã xử lý hoặc bắt đầu lượt mới.',
-      inputLabel: 'Danh sách Giftcode (mỗi dòng 1 mã)',
-      inputPlaceholder: 'Dán các mã giftcode vào đây...\nVD:\nDF2026GIFT01\nDF2026GIFT02\nDF2026GIFT03',
+      inputLabel: 'Danh sách Giftcode (dấu phẩy, khoảng trắng hoặc xuống dòng)',
+      inputPlaceholder: 'Dán các mã giftcode vào đây...\nHỗ trợ:\n• code1, code2, code3\n• code1 code2 code3\n• Mỗi dòng 1 mã',
       btnPaste: 'Dán clipboard',
       btnFromVault: 'Lấy từ kho',
       btnClear: 'Xóa',
@@ -71,7 +71,7 @@
       autoCloseLabel: 'Tự động đóng popup kết quả trên trang',
       dedupeLabel: 'Tự động lọc mã trùng lặp',
       skipHistoryLabel: 'Bỏ qua mã đã đổi thành công trong lịch sử',
-      vaultAddPlaceholder: 'Nhập mã để lưu vào kho (mỗi dòng 1 mã)...',
+      vaultAddPlaceholder: 'Nhập mã để lưu vào kho (dấu phẩy, khoảng trắng hoặc xuống dòng)...',
       vaultAddBtn: 'Thêm vào kho',
       vaultPushBtn: 'Đưa mã chưa dùng sang Đổi mã',
       vaultClearBtn: 'Xóa tất cả',
@@ -105,15 +105,15 @@
       heroRunningBadge: 'ACTIVE',
       heroDoneBadge: 'PROCESSED',
       heroReadyTitle: 'Ready to process giftcodes.',
-      heroReadySub: 'Paste your codes below (one per line) and launch the operation.',
+      heroReadySub: 'Paste your codes (separated by commas, spaces, or new lines) and launch.',
       heroRunningTitle: 'Processing redeem queue...',
       heroRunningSub: 'Automatically submitting each code through the Garena page.',
       heroDoneTitle: 'Redeem batch completed.',
       heroDoneSub: 'Review results, copy successful codes, or export a CSV report.',
       heroStoppedTitle: 'Operation stopped.',
       heroStoppedSub: 'Review processed codes below or start a new batch.',
-      inputLabel: 'Giftcode Queue (one code per line)',
-      inputPlaceholder: 'Paste giftcodes here...\nExample:\nDF2026GIFT01\nDF2026GIFT02',
+      inputLabel: 'Giftcode Queue (comma, space, or newline separated)',
+      inputPlaceholder: 'Paste giftcodes here...\nSupports:\n• code1, code2, code3\n• code1 code2 code3\n• One code per line',
       btnPaste: 'Paste',
       btnFromVault: 'Load Vault',
       btnClear: 'Clear',
@@ -139,7 +139,7 @@
       autoCloseLabel: 'Auto-close page result popups',
       dedupeLabel: 'Auto-remove duplicate codes',
       skipHistoryLabel: 'Skip codes already succeeded in history',
-      vaultAddPlaceholder: 'Enter codes to save to vault (one per line)...',
+      vaultAddPlaceholder: 'Enter codes to save to vault (comma, space, or newline)...',
       vaultAddBtn: 'Add to Vault',
       vaultPushBtn: 'Send Unused to Redeem',
       vaultClearBtn: 'Clear All',
@@ -287,7 +287,7 @@
 
   function parseCodes(rawText) {
     const rawList = String(rawText || '')
-      .split(/[\r\n,;\t]+/)
+      .split(/[\s,;]+/)
       .map((s) => s.trim())
       .filter((s) => s.length >= 4);
 
